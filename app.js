@@ -1,6 +1,6 @@
 // MOTORA starter. Add Supabase project URL and anon/public key below to enable live features.
-const SUPABASE_URL = "";
-const SUPABASE_ANON_KEY = "";
+const SUPABASE_URL = https://kyzklfzelawvwjitcohx.supabase.co/rest/v1/";
+const SUPABASE_ANON_KEY = "sb_publishable_vmUE20zg7rOAxLDtx0mVog_4wwiuXjJ";
 const db = SUPABASE_URL && SUPABASE_ANON_KEY ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
 const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
