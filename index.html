@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MOTORA | Developed by Fouad A. Harakeh</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head><body>
+<header><a class="logo" href="#">MOTORA <small>THE MOTOR MARKETPLACE</small></a>
+<nav><a href="#plates">Plates</a><a href="#cars">Cars</a><a href="#parts">Parts</a></nav>
+<div><select id="language"><option value="en">EN</option><option value="ar">AR</option><option value="fr">FR</option></select>
+<button id="loginOpen">Sign in</button><button class="gold" id="sellOpen">+ Sell</button></div></header>
+<main>
+<section class="hero"><div><p class="eyebrow">LEBANON PLATES · CARS · PARTS</p><h1>Find your next<br><em>drive.</em></h1>
+<p>A smarter marketplace for distinctive plates, quality vehicles and the parts that keep you moving.</p>
+<a class="gold linkbtn" href="#plates">Explore marketplace ↗</a></div>
+<div class="heroPlate"><small>LEBANON</small><strong>B&nbsp; 44444</strong><small>MOTORA SELECT</small></div></section>
+<section class="finder" id="plates"><p class="eyebrow">01 / FIND A LEBANESE PLATE</p><div class="filters">
+<label>Letter / category<select id="letter"><option value="">All letters</option></select></label>
+<label>Number / pattern<input id="number" placeholder="44444, 1234, 777"></label>
+<label>Min price (USD)<input id="min" type="number" min="0"></label>
+<label>Max price (USD)<input id="max" type="number" min="0"></label>
+<button class="gold" id="search">Search</button></div>
+<div class="chips">Popular patterns: <button data-pattern="111">111</button><button data-pattern="4444">4444</button><button data-pattern="1234">1234</button><button data-pattern="77777">77777</button><button data-pattern="3 digits">3 digits</button></div>
+<p class="note">A–Z filter is broad and does not mean every letter is valid for every Lebanese registration class. Verify official formats before launch.</p></section>
+<section class="section"><p class="eyebrow">02 / THE MARKETPLACE</p><h2>Featured plates</h2><div id="results" class="cards"></div><p id="empty" hidden>No listings match your filters.</p></section>
+<section class="markets"><div><p class="eyebrow">03 / MORE TO EXPLORE</p><h2>Your whole<br><em>motoring world.</em></h2></div>
+<a id="cars" class="market" href="#sell"><b>Cars for sale</b><span>New & pre-owned vehicles ↗</span></a>
+<a id="parts" class="market" href="#sell"><b>Parts & accessories</b><span>New and used car parts ↗</span></a></section>
+<section class="section" id="how"><p class="eyebrow">SIMPLE. CLEAR. CONNECTED.</p><h2>Your next move starts here.</h2><div class="steps"><article><b>01 Discover</b><p>Search listings with useful filters.</p></article><article><b>02 Connect</b><p>Contact the seller and ask for details.</p></article><article><b>03 Verify</b><p>Check documents and agree safely.</p></article></div></section>
+<section class="admin"><div><p class="eyebrow">RESTRICTED WORKSPACE</p><h2>Private plate database</h2><p>Authorized administrators only. Private records are never part of public search.</p></div><button id="adminOpen">Admin sign in ↗</button></section>
+</main><footer><b>MOTORA</b><span>© <span id="year"></span> MOTORA</span><strong>Developed by Fouad A. Harakeh</strong></footer>
+
+<div class="modal" id="authModal" hidden><div class="box"><button class="close">×</button><h2>Account</h2><form id="authForm"><input id="email" type="email" placeholder="Email" required><input id="password" type="password" minlength="8" placeholder="Password (8+ characters)" required><button class="gold">Sign in</button><button type="button" id="signup">Create account</button></form><p id="authMsg"></p></div></div>
+<div class="modal" id="sellModal" hidden><div class="box"><button class="close">×</button><h2>Create a listing</h2><form id="listingForm"><select id="kind"><option value="plate">Lebanese plate</option><option value="car">Car</option><option value="part">Car part</option></select><input id="title" placeholder="Listing title" required><div class="two"><input id="pLetter" placeholder="Plate letter"><input id="pNumber" placeholder="Plate number"></div><div class="two"><input id="price" type="number" min="0" placeholder="Price USD" required><input id="location" placeholder="Location" required></div><textarea id="description" placeholder="Description"></textarea><input id="contact" placeholder="Seller contact (with your consent)" required><button class="gold">Submit listing</button></form><p id="listingMsg"></p></div></div>
+<div class="modal" id="adminModal" hidden><div class="box wide"><button class="close">×</button><h2>Admin workspace</h2><p class="warning">Restricted to authorized administrators. Add personal information only if you have legal authority and permission. Do not expose it publicly.</p>
+<form id="adminForm"><input id="adminEmail" type="email" placeholder="Admin email" required><input id="adminPassword" type="password" placeholder="Admin password" required><button class="gold">Admin sign in</button></form>
+<div id="adminArea" hidden><button id="logout">Sign out</button><h3>Add private plate record</h3><form id="recordForm"><input id="rLetter" placeholder="Plate letter" required><input id="rNumber" placeholder="Plate number" required><input id="rVehicle" placeholder="Vehicle make / model"><input id="rOwner" placeholder="Owner name (if authorized)"><input id="rPhone" placeholder="Phone (if authorized)"><input id="rVin" placeholder="Chassis / VIN (if authorized)"><textarea id="rNotes" placeholder="Notes"></textarea><button class="gold">Save record</button></form><h3>Search private records</h3><div class="two"><input id="sLetter" placeholder="Letter"><input id="sNumber" placeholder="Number"></div><button id="privateSearch">Search records</button><div id="privateResults"></div></div><p id="adminMsg"></p></div></div>
+<script src="app.js"></script></body></html>
